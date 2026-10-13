@@ -18,6 +18,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
 
     public function standard_head_html() {
         $this->page->requires->js_call_amd('theme_moon/darkmode', 'init');
+        $this->page->requires->js_call_amd('theme_moon/router', 'init');
         return parent::standard_head_html();
     }
 }

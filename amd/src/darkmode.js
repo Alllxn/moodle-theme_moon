@@ -26,6 +26,7 @@ const COOKIE_NAME = 'moon_darkmode';
 const DARK_CLASS = 'dark-mode';
 const BTN_ID = 'moon-darkmode-toggle';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 1 year
+let initialized = false;
 
 const setCookie = (value) => {
     document.cookie = `${COOKIE_NAME}=${value}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax`;
@@ -44,6 +45,11 @@ const updateButton = (dark) => {
 };
 
 export const init = () => {
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+
     const btn = document.getElementById(BTN_ID);
     if (!btn) {
         return;
