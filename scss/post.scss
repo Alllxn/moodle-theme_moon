@@ -1,2 +1,177 @@
 // Moon theme — post.scss
-// Place component overrides here (runs after the preset).
+// Dark mode styles. All rules scoped to html.dark-mode to avoid affecting light mode.
+
+html.dark-mode {
+
+    // ── Palette ────────────────────────────────────────────────────────────
+    $dm-bg:         #1a1a2e;
+    $dm-surface:    #16213e;
+    $dm-surface-2:  #0f3460;
+    $dm-border:     #1e3a5f;
+    $dm-text:       #e2e8f0;
+    $dm-text-muted: #94a3b8;
+    $dm-link:       #7eb8f7;
+
+    // ── Base ───────────────────────────────────────────────────────────────
+    body {
+        background-color: $dm-bg;
+        color: $dm-text;
+    }
+
+    a {
+        color: $dm-link;
+        &:hover { color: lighten($dm-link, 10%); }
+    }
+
+    hr { border-color: $dm-border; }
+
+    // ── Navbar ─────────────────────────────────────────────────────────────
+    .navbar {
+        background-color: $dm-surface !important;
+        border-bottom: 1px solid $dm-border;
+
+        .navbar-brand,
+        .nav-link { color: $dm-text !important; }
+
+        #moon-darkmode-toggle {
+            color: $dm-text;
+            &:hover { color: $dm-link; }
+        }
+    }
+
+    // ── Drawers / sidebar ──────────────────────────────────────────────────
+    #nav-drawer,
+    .drawer,
+    [data-region="fixed-drawer"] {
+        background-color: $dm-surface;
+        border-color: $dm-border;
+        color: $dm-text;
+
+        .nav-link { color: $dm-text-muted; }
+        .nav-link:hover,
+        .nav-link.active { color: $dm-text; background-color: $dm-surface-2; }
+    }
+
+    // ── Page wrapper ───────────────────────────────────────────────────────
+    #page-wrapper,
+    #page,
+    #topofscroll,
+    .main-inner { background-color: $dm-bg; }
+
+    // ── Cards ──────────────────────────────────────────────────────────────
+    .card {
+        background-color: $dm-surface;
+        border-color: $dm-border;
+        color: $dm-text;
+
+        .card-header { background-color: $dm-surface-2; border-color: $dm-border; }
+        .card-footer { background-color: $dm-surface-2; border-color: $dm-border; }
+    }
+
+    // ── Forms ──────────────────────────────────────────────────────────────
+    .form-control,
+    .form-select {
+        background-color: $dm-surface-2;
+        border-color: $dm-border;
+        color: $dm-text;
+
+        &:focus {
+            background-color: $dm-surface-2;
+            color: $dm-text;
+            border-color: $dm-link;
+            box-shadow: 0 0 0 .2rem rgba($dm-link, .25);
+        }
+
+        &::placeholder { color: $dm-text-muted; }
+    }
+
+    .input-group-text {
+        background-color: $dm-surface-2;
+        border-color: $dm-border;
+        color: $dm-text;
+    }
+
+    // ── Tables ─────────────────────────────────────────────────────────────
+    .table {
+        color: $dm-text;
+
+        th, td { border-color: $dm-border; }
+        thead th { background-color: $dm-surface-2; }
+
+        &-striped tbody tr:nth-of-type(odd) { background-color: rgba($dm-surface-2, .4); }
+        &-hover tbody tr:hover { background-color: rgba($dm-surface-2, .6); }
+    }
+
+    // ── Dropdowns ──────────────────────────────────────────────────────────
+    .dropdown-menu {
+        background-color: $dm-surface;
+        border-color: $dm-border;
+
+        .dropdown-item {
+            color: $dm-text;
+            &:hover, &:focus { background-color: $dm-surface-2; color: $dm-text; }
+        }
+
+        .dropdown-divider { border-color: $dm-border; }
+        .dropdown-header  { color: $dm-text-muted; }
+    }
+
+    // ── Modals ─────────────────────────────────────────────────────────────
+    .modal-content {
+        background-color: $dm-surface;
+        border-color: $dm-border;
+        color: $dm-text;
+    }
+
+    .modal-header,
+    .modal-footer { border-color: $dm-border; }
+
+    // ── Alerts ─────────────────────────────────────────────────────────────
+    .alert {
+        background-color: $dm-surface-2;
+        border-color: $dm-border;
+        color: $dm-text;
+    }
+
+    // ── Moodle blocks ──────────────────────────────────────────────────────
+    .block {
+        background-color: $dm-surface;
+        border-color: $dm-border;
+        color: $dm-text;
+
+        .card-body  { background-color: $dm-surface; }
+        .block-header { background-color: $dm-surface-2; }
+    }
+
+    // ── Course content ─────────────────────────────────────────────────────
+    .course-content {
+        ul.topics li.section,
+        ul.weeks  li.section {
+            background-color: $dm-surface;
+            border-color: $dm-border;
+        }
+
+        .activity {
+            color: $dm-text;
+            &:hover { background-color: $dm-surface-2; }
+        }
+    }
+
+    // ── Footer ─────────────────────────────────────────────────────────────
+    #page-footer {
+        background-color: $dm-surface;
+        border-top: 1px solid $dm-border;
+        color: $dm-text-muted;
+
+        a { color: $dm-link; }
+    }
+
+    // ── Breadcrumb ─────────────────────────────────────────────────────────
+    .breadcrumb { background-color: transparent; }
+    .breadcrumb-item { color: $dm-text-muted; }
+    .breadcrumb-item.active { color: $dm-text; }
+    .breadcrumb-item + .breadcrumb-item::before { color: $dm-border; }
+
+    // ── Toggle button (light mode icon visible in dark) ────────────────────
+    #moon-darkmode-toggle .fa-sun-o { color: #f6c90e; }
+}

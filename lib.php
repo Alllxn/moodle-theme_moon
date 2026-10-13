@@ -20,9 +20,16 @@ function theme_moon_get_main_scss_content($theme) {
 }
 
 function theme_moon_get_pre_scss($theme) {
+    global $CFG;
     $scss = '';
 
-    // Brand colour.
+    // Load pre.scss (Bootstrap variable overrides).
+    $prefile = $CFG->dirroot . '/theme/moon/scss/pre.scss';
+    if (is_readable($prefile)) {
+        $scss .= file_get_contents($prefile);
+    }
+
+    // Brand colour from admin settings.
     $brandcolor = $theme->settings->brandcolor ?? '';
     if ($brandcolor) {
         $scss .= '$primary: ' . $brandcolor . ";\n";
@@ -38,7 +45,14 @@ function theme_moon_get_pre_scss($theme) {
 }
 
 function theme_moon_get_extra_scss($theme) {
+    global $CFG;
     $scss = '';
+
+    // Load post.scss (component overrides, dark mode).
+    $postfile = $CFG->dirroot . '/theme/moon/scss/post.scss';
+    if (is_readable($postfile)) {
+        $scss .= file_get_contents($postfile);
+    }
 
     // Custom post-SCSS from admin settings.
     $scss .= $theme->settings->scss ?? '';
